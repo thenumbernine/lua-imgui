@@ -19,7 +19,7 @@ function App:initGL(...)
 end
 
 function App:update()
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 	App.super.update(self)
 end
 
@@ -41,7 +41,7 @@ function App:updateGUI()
 			+ ig.ImGuiInputTextFlags_AllowTabInput)
 		or ig.igButton('run code')
 		then
-			
+
 			print('executing...\n'..self.buffer)
 			local f, err = load(self.buffer, nil, nil, env)
 			if not f then

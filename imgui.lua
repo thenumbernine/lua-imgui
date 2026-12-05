@@ -632,12 +632,12 @@ function iglua.fullscreen(cb, ytop)
 		ig.igSetNextWindowSize(size, 0)
 	end
 	ig.igPushStyleVar_Float(ig.ImGuiStyleVar_WindowRounding, 0)
-	ig.igBegin('MainViewport', nil, bit.bor(
-		ig.ImGuiWindowFlags_NoMove,
-		ig.ImGuiWindowFlags_NoResize,
-		ig.ImGuiWindowFlags_NoCollapse,
+	ig.igBegin('MainViewport', nil,
+		ig.ImGuiWindowFlags_NoMove |
+		ig.ImGuiWindowFlags_NoResize |
+		ig.ImGuiWindowFlags_NoCollapse |
 		ig.ImGuiWindowFlags_NoDecoration
-	))
+	)
 	cb()
 	ig.igEnd()
 	ig.igPopStyleVar(1)
